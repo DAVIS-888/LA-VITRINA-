@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA VITRINA | Estatus & Distinción Contemporánea</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --oro-neon: #d4af37;
+            --oro-glow: 0 0 12px #d4af37, 0 0 25px rgba(212, 175, 55, 0.5);
+            --fucsia-nequi: #ed008c;
+            --nequi-glow: 0 0 12px #ed008c, 0 0 25px rgba(237, 0, 140, 0.5);
+            --bg-absoluto: #030303;
+            --bg-superficie: #0d0d0d;
+            --bg-tarjeta: #141414;
+            --texto-principal: #ffffff;
+            --texto-mutado: #999999;
+            --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--bg-absoluto); color: var(--texto-principal); overflow-x: hidden; }
+
+        /* HEADER PREMIUM */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(3, 3, 3, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            padding: 20px 6%; display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; letter-spacing: 3px; color: var(--texto-principal); text-decoration: none; }
+        .logo span { color: var(--oro-neon); text-shadow: var(--oro-glow); }
+        
+        .header-acciones { display: flex; gap: 15px; }
+        
+        /* BOTONES CON DESTELLOS NEÓN */
+        .btn-neon {
+            background: transparent; border: 1px solid var(--oro-neon); color: var(--oro-neon);
+            padding: 10px 22px; border-radius: 50px; font-weight: 500; font-size: 0.9rem;
+            cursor: pointer; transition: var(--transicion); text-transform: uppercase; letter-spacing: 1px;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-neon:hover {
+            background: var(--oro-neon); color: #000; box-shadow: var(--oro-glow); transform: scale(1.05);
+        }
+        .btn-neon:active { transform: scale(0.98); }
+
+        .btn-nequi {
+            background: transparent; border: 1px solid var(--fucsia-nequi); color: var(--fucsia-nequi);
+            padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 1rem;
+            cursor: pointer; transition: var(--transicion); text-transform: uppercase; letter-spacing: 1px;
+            display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; text-decoration: none;
+        }
+        .btn-nequi:hover {
+            background: var(--fucsia-nequi); color: #fff; box-shadow: var(--nequi-glow); transform: translateY(-2px);
+        }
+
+        /* SECCIÓN HERO (PORTADA) */
+        .hero {
+            height: 55vh; margin-top: 80px; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; padding: 0 20px;
+            background: linear-gradient(rgba(3,3,3,0.85), rgba(3,3,3,0.9)), url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1600&q=80') center/cover;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 3.2rem; font-style: italic; font-weight: 400; margin-bottom: 15px; }
+        .hero p { font-size: 1.1rem; color: var(--texto-mutated); font-weight: 300; letter-spacing: 2px; text-transform: uppercase; color: var(--texto-mutado); }
+
+        /* NAVEGACIÓN DE CATÁLOGOS (TABS INTERACTIVOS) */
+        .catalogos-nav {
+            display: flex; justify-content: center; gap: 12px; padding: 30px 5%;
+            overflow-x: auto; white-space: nowrap; sticky; top: 80px; background: var(--bg-absoluto); z-index: 900;
+        }
+        .catalogos-nav::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            background: var(--bg-superficie); border: 1px solid rgba(255,255,255,0.05); color: var(--texto-principal);
+            padding: 12px 24px; border-radius: 30px; cursor: pointer; font-weight: 500; transition: var(--transicion);
+        }
+        .tab-btn.active, .tab-btn:hover {
+            border-color: var(--oro-neon); color: var(--oro-neon); box-shadow: var(--oro-glow); background: rgba(214, 175, 55, 0.05);
+        }
+
+        /* CONTENEDOR DE PRODUCTOS */
+        .main-container { padding: 0 6% 80px 6%; max-width: 1600px; margin: 0 auto; min-height: 40vh; }
+        .grid-productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 35px; }
+        
+        .producto-card {
+            background: var(--bg-tarjeta); border-radius: 20px; padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.02); display: flex; flex-direction: column;
+            justify-content: space-between; transition: var(--transicion); position: relative; overflow: hidden;
+        }
+        .producto-card:hover {
+            transform: translateY(-8px); border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 0 15px rgba(212, 175, 55, 0.05);
+        }
+        .img-wrapper { width: 100%; height: 260px; border-radius: 14px; overflow: hidden; margin-bottom: 18px; background: #000; }
+        .producto-card img { width: 100%; height: 100%; object-fit: cover; transition: var(--transicion); }
+        .producto-card:hover img { transform: scale(1.05); }
+        
+        .producto-info h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; letter-spacing: 0.5px; }
+        .producto-cat { font-size: 0.8rem; color: var(--oro-neon); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; font-weight: 500; }
+        .producto-precio { font-size: 1.4rem; font-weight: 700; color: #fff; margin-bottom: 18px; }
+
+        /* INTERACTIVIDAD FLOTANTE: CARRITO LATERAL */
+        .sidebar-carrito {
+            position: fixed; top: 0; right: -100%; width: 100%; max-width: 460px; height: 100vh;
+            background: var(--bg-superficie); border-left: 1px solid rgba(212, 175, 55, 0.15);
+            z-index: 1100; box-shadow: -10px 0 40px rgba(0,0,0,0.8); transition: cubic-bezier(0.4, 0, 0.2, 1) 0.4s;
+            display: flex; flex-direction: column; padding: 35px;
+        }
+        .sidebar-carrito.active { right: 0; }
+        .carrito-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px; }
+        .carrito-header h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; }
+        .btn-cerrar-sidebar { background: transparent; border: none; color: #fff; font-size: 1.6rem; cursor: pointer; transition: var(--transicion); }
+        .btn-cerrar-sidebar:hover { color: var(--oro-neon); }
+        
+        .carrito-items { flex: 1; overflow-y: auto; padding-right: 5px; }
+        .item-linea { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.02); padding: 15px; border-radius: 12px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.02); }
+        .item-detalles h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
+        .item-detalles p { color: var(--oro-neon); font-weight: 500; font-size: 0.9rem; }
+        .item-controles { display: flex; align-items: center; gap: 12px; background: #000; padding: 6px 12px; border-radius: 8px; }
+        .btn-qty { background: transparent; border: none; color: #fff; cursor: pointer; font-weight: bold; font-size: 1rem; }
+        .btn-qty:hover { color: var(--oro-neon); }
+
+        .carrito-totales { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 25px; margin-top: 15px; }
+        .total-row { display: flex; justify-content: space-between; font-size: 1.4rem; font-weight: 700; margin-bottom: 25px; }
+        .total-row span:last-child { color: var(--oro-neon); text-shadow: var(--oro-glow); }
+
+        /* PANEL DE ADMINISTRADOR AVANZADO MODERNO */
+        #panel-admin {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: rgba(3, 3, 3, 0.98); z-index: 1200; overflow-y: auto; padding: 40px 6%;
+        }
+        .admin-box { max-width: 750px; margin: 40px auto; background: var(--bg-superficie); border: 1px solid var(--oro-neon); border-radius: 24px; padding: 40px; box-shadow: var(--oro-glow); }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px; border-bottom: 1px solid rgba(212,175,55,0.2); padding-bottom: 15px; }
+        .admin-header h2 { font-family: 'Playfair Display', serif; color: var(--oro-neon); }
+        
+        .form-group { margin-bottom: 22px; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--texto-mutado); }
+        .form-group input, .form-group select { width: 100%; padding: 14px; background: #000; border: 1px solid #222; color: #fff; border-radius: 10px; font-size: 1rem; transition: var(--transicion); }
+        .form-group input:focus, .form-group select:focus { border-color: var(--oro-neon); outline: none; box-shadow: 0 0 10px rgba(212,175,55,0.1); }
+        
+        /* Input File oculto premium */
+        .file-upload-wrapper { position: relative; width: 100%; height: 50px; background: #000; border: 1px dashed rgba(212,175,55,0.4); border-radius: 10px; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: var(--transicion); }
+        .file-upload-wrapper:hover { border-color: var(--oro-neon); background: rgba(214,175,55,0.02); }
+        .file-upload-wrapper input[type="file"] { position: absolute; width: 100%; height: 100%; top: 0; left: 0; opacity: 0; cursor: pointer; }
+        
+        .admin-tabla-productos { margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 30px; }
+        .admin-item-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+        .btn-eliminar { background: transparent; border: 1px solid #ff3333; color: #ff3333; padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: var(--transicion); }
+        .btn-eliminar:hover { background: #ff3333; color: #fff; }
+
+        /* FOOTER DE TIENDA TOP */
+        footer { background: #070707; padding: 50px 6% 30px 6%; text-align: center; border-top: 1px solid rgba(255,255,255,0.02); }
+        .footer-info { max-width: 600px; margin: 0 auto 30px auto; }
+        .footer-info h4 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 10px; letter-spacing: 1px; }
+        .footer-info p { color: var(--texto-mutado); font-size: 0.95rem; font-weight: 300; line-height: 1.6; }
+        .btn-wsp-flotante { background: #25d366; color: white; padding: 15px 30px; border-radius: 50px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 4px 20px rgba(37,211,102,0.4); transition: var(--transicion); margin-top: 10px; }
+        .btn-wsp-flotante:hover { transform: translateY(-3px); box-shadow: 0 6px 25px rgba(37,211,102,0.6); }
+
+        /* RESPONSIVO MOBILE */
+        @media (max-width: 768px) {
+            header { padding: 15px 4%; }
+            .logo { font-size: 1.4rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .sidebar-carrito { max-width: 100%; width: 100%; padding: 25px; }
+            .admin-box { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">LA <span>VITRINA</span></a>
+        <div class="header-acciones">
+            <button class="btn-neon" onclick="toggleSidebarCarrito()"><i class="fas fa-shopping-bag"></i> <span id="badge-count">0</span></button>
+            <button class="btn-neon" onclick="autenticarAdministrador()"><i class="fas fa-user-gear"></i> Admin</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Diseño, Estatus & Confort</h1>
+        <p>Una selección curada para coleccionistas de atmósferas exclusivas</p>
+    </section>
+
+    <nav class="catalogos-nav" id="tabs-navegacion">
+        <button class="tab-btn active" onclick="filtrarCatalogo('Todo', this)">Todo</button>
+        <button class="tab-btn" onclick="filtrarCatalogo('Lociones', this)">Lociones</button>
+        <button class="tab-btn" onclick="filtrarCatalogo('Cremas', this)">Cremas</button>
+        <button class="tab-btn" onclick="filtrarCatalogo('Ropa', this)">Ropa</button>
+        <button class="tab-btn" onclick="filtrarCatalogo('Accesorios', this)">Accesorios</button>
+        <button class="tab-btn" onclick="filtrarCatalogo('Cocina', this)">Cocina</button>
+        <button class="tab-btn" onclick="filtrarCatalogo('Hogar', this)">Hogar</button>
+    </nav>
+
+    <main class="main-container">
+        <div class="grid-productos" id="catalogo-productos-html">
+            </div>
+    </main>
+
+    <div class="sidebar-carrito" id="sidebar-carrito-contenedor">
+        <div class="carrito-header">
+            <h2>Tu Selección Premium</h2>
+            <button class="btn-cerrar-sidebar" onclick="toggleSidebarCarrito()"><i class="fas fa-times"></i></button>
+        </div>
+
+        <div class="carrito-items" id="lista-items-carrito">
+            </div>
+
+        <div class="carrito-totales">
+            <div class="total-row">
+                <span>Valor Consolidado:</span>
+                <span id="valor-total-cuenta">$0</span>
+            </div>
+            
+            <a href="https://www.nequi.com.co/" target="_blank" class="btn-nequi" onclick="registrarIntencionDePago()">
+                <i class="fas fa-bolt"></i> Ir a pagar con Nequi
+            </a>
+            
+            <p style="text-align: center; font-size: 0.8rem; margin-top: 12px; color: var(--texto-mutado);">
+                Titular: Carmen Teresa Ramírez | Celular: 3177639575
+            </p>
+        </div>
+    </div>
+
+    <div id="panel-admin">
+        <div class="admin-box">
+            <div class="admin-header">
+                <h2>Panel Operativo LA VITRINA</h2>
+                <button class="btn-neon" onclick="cerrarPanelAdministrador()" style="border-color: #ff3333; color: #ff3333; box-shadow: none;">Cerrar Ventana X</button>
+            </div>
+            
+            <div class="form-group">
+                <label>Nombre Comercial de la Pieza</label>
+                <input type="text" id="adm-nombre" placeholder="Ej. Perfume Noir Exclusif">
+            </div>
+            
+            <div class="form-group">
+                <label>Precio de Venta (COP)</label>
+                <input type="number" id="adm-precio" placeholder="Ej. 450000">
+            </div>
+            
+            <div class="form-group">
+                <label>Catálogo / Sección de Destino</label>
+                <select id="adm-categoria">
+                    <option value="Lociones">Lociones</option>
+                    <option value="Cremas">Cremas</option>
+                    <option value="Ropa">Ropa</option>
+                    <option value="Accesorios">Accesorios</option>
+                    <option value="Cocina">Cocina</option>
+                    <option value="Hogar">Hogar</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Fotografía de Producto (Desde la Galería de tu Móvil)</label>
+                <div class="file-upload-wrapper">
+                    <span id="file-status-text"><i class="fas fa-camera"></i> Seleccionar Foto del Celular</span>
+                    <input type="file" id="adm-imagen" accept="image/*" onchange="actualizarEstadoArchivo(this)">
+                </div>
+            </div>
+            
+            <button class="btn-neon" onclick="inyectarNuevoProductoAlSistema()" style="width: 100%; padding: 15px; margin-top: 10px;">
+                <i class="fas fa-cloud-arrow-up"></i> Publicar en la Tienda
+            </button>
+
+            <div class="admin-tabla-productos">
+                <h3 style="margin-bottom: 15px; color: var(--oro-neon);">Inventario Activo</h3>
+                <div id="lista-gestion-productos">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-info">
+            <h4>LA VITRINA</h4>
+            <p>Atención personalizada de lunes a domingo. Conecta directamente a nuestra línea oficial corporativa para dudas sobre despachos nacionales o disponibilidad.</p>
+            <a href="https://wa.me/573177639575?text=Hola!%20Me%20gustaría%20recibir%20asesoría%20sobre%20los%20productos%20de%20LA%20VITRINA." target="_blank" class="btn-wsp-flotante">
+                <i class="fab fa-whatsapp"></i> Chat de Ventas WhatsApp
+            </a>
+        </div>
+        <p style="font-size: 0.8rem; color: rgba(255,255,255,0.2); letter-spacing: 1px; text-transform: uppercase;">
+            &copy; 2026 LA VITRINA S.A.S. | Todos los derechos reservados.
+        </p>
+    </footer>
+
+    <script>
+        // Productos por defecto si no hay nada en memoria para que la tienda no se vea vacía
+        const stockPredeterminado = [
+            { id: 1, nombre: "Loción Imperial Gold", precio: 320000, categoria: "Lociones", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80" },
+            { id: 2, nombre: "Crema Hidratante Velvet Organics", precio: 145000, categoria: "Cremas", img: "https://images.unsplash.com/photo-1608248597481-496100c8c836?auto=format&fit=crop&w=600&q=80" },
+            { id: 3, nombre: "Lámpara de Mesa Minimalista Aura", precio: 580000, categoria: "Hogar", img: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80" }
+        ];
+
+        let DB_PRODUCTOS = JSON.parse(localStorage.getItem('vitrina_db_comercial')) || stockPredeterminado;
+        let CARRITO = JSON.parse(localStorage.getItem('vitrina_carrito_activo')) || {};
+        let filtroActual = "Todo";
+        let stringBase64Temporal = "";
+
+        // RENDERIZAR CATÁLOGO VISUAL PARA EL CLIENTE
+        function renderizarCatalogoTienda() {
+            const grid = document.getElementById('catalogo-productos-html');
+            
+            let filtrados = DB_PRODUCTOS.filter(p => filtroActual === "Todo" || p.categoria === filtroActual);
+            
+            if(filtrados.length === 0) {
+                grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--texto-mutado); padding: 40px;">No hay artículos disponibles en el catálogo "${filtroActual}".</p>`;
+                return;
+            }
+
+            grid.innerHTML = filtrados.map(prod => `
+                <div class="producto-card">
+                    <div class="img-wrapper">
+                        <img src="${prod.img}" alt="${prod.nombre}">
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-cat">${prod.categoria}</div>
+                        <h3>${prod.nombre}</h3>
+                        <p class="producto-precio">$${prod.precio.toLocaleString('es-CO')}</p>
+                    </div>
+                    <button class="btn-neon" style="width: 100%; justify-content: center;" onclick="agregarArticuloAlCarrito(${prod.id}, '${prod.nombre.replace(/'/g, "\\'")}', ${prod.precio})">
+                        <i class="fas fa-cart-plus"></i> Añadir a la orden
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // AGREGAR AL CARRITO MULTI-PRODUCTOS
+        function agregarArticuloAlCarrito(id, nombre, precio) {
+            if (CARRITO[id]) {
+                CARRITO[id].cantidad += 1;
+            } else {
+                CARRITO[id] = { nombre: nombre, precio: precio, cantidad: 1 };
+            }
+            guardarEstadoCarrito();
+            actualizarGraficosCarrito();
+        }
+
+        function modificarCantidadCarrito(id, delta) {
+            if (!CARRITO[id]) return;
+            CARRITO[id].cantidad += delta;
+            if (CARRITO[id].cantidad <= 0) {
+                delete CARRITO[id];
+            }
+            guardarEstadoCarrito();
+            actualizarGraficosCarrito();
+        }
+
+        function guardarEstadoCarrito() {
+            localStorage.setItem('vitrina_carrito_activo', JSON.stringify(CARRITO));
+        }
+
+        function actualizarGraficosCarrito() {
+            const listaHTML = document.getElementById('lista-items-carrito');
+            const llaves = Object.keys(CARRITO);
+            let totalDinero = 0;
+            let totalUnidades = 0;
+
+            if (llaves.length === 0) {
+                listaHTML.innerHTML = `<p style="text-align: center; margin-top: 50px; color: var(--texto-mutado); font-weight: 300;">Tu bolsa de compras está vacía.</p>`;
+                document.getElementById('badge-count').innerText = "0";
+                document.getElementById('valor-total-cuenta').innerText = "$0";
+                return;
+            }
+
+            listaHTML.innerHTML = llaves.map(id => {
+                let item = CARRITO[id];
+                let subtotal = item.precio * item.cantidad;
+                totalDinero += subtotal;
+                totalUnidades += item.cantidad;
+
+                return `
+                    <div class="item-linea">
+                        <div class="item-detalles">
+                            <h4>${item.nombre}</h4>
+                            <p>${item.cantidad}x - $${subtotal.toLocaleString('es-CO')}</p>
+                        </div>
+                        <div class="item-controles">
+                            <button class="btn-qty" onclick="modificarCantidadCarrito(${id}, -1)">-</button>
+                            <span>${item.cantidad}</span>
+                            <button class="btn-qty" onclick="modificarCantidadCarrito(${id}, 1)">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('badge-count').innerText = totalUnidades;
+            document.getElementById('valor-total-cuenta').innerText = "$" + totalDinero.toLocaleString('es-CO');
+        }
+
+        function toggleSidebarCarrito() {
+            document.getElementById('sidebar-carrito-contenedor').classList.toggle('active');
+        }
+
+        function filtrarCatalogo(cat, elementoBotton) {
+            filtroActual = cat;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            elementoBotton.classList.add('active');
+            renderizarCatalogoTienda();
+        }
+
+        // REDIRECCIÓN A NEQUI E INFORME AUTOMÁTICO VÍA WHATSAPP AL ADMINISTRADOR
+        function registrarIntencionDePago() {
+            let llaves = Object.keys(CARRITO);
+            if (llaves.length === 0) return;
+
+            let totalFactura = 0;
+            let reporteTexto = `*LA VITRINA - NUEVO PEDIDO COMERCIAL*%0A`;
+            reporteTexto += `============================%0A`;
+            reporteTexto += `Cliente en proceso de pago por Nequi:%0A%0A`;
+
+            llaves.forEach(id => {
+                let item = CARRITO[id];
+                let subtotal = item.precio * item.cantidad;
+                totalFactura += subtotal;
+                reporteTexto += `• *${item.cantidad}x* ${item.nombre} _($${subtotal.toLocaleString('es-CO')})_%0A`;
+            });
+
+            reporteTexto += `%0A*TOTAL ESTIMADO A RECIBIR:* $${totalFactura.toLocaleString('es-CO')}%0A`;
+            reporteTexto += `============================%0A`;
+            reporteTexto += `_Verificar abono en la cuenta de Carmen Teresa Ramírez._`;
+
+            // Ejecuta la ventana del mensaje al administrador en paralelo al link de Nequi
+            setTimeout(() => {
+                window.open(`https://wa.me/573177639575?text=${reporteTexto}`, '_blank');
+                // Limpia el carrito tras la compra exitosa
+                CARRITO = {};
+                guardarEstadoCarrito();
+                actualizarGraficosCarrito();
+            }, 800);
+        }
+
+        // PANEL ADMINISTRATIVO: ACCESO Y GESTIÓN TÉCNICA
+        function autenticarAdministrador() {
+            let usuario = prompt("Ingrese Usuario Administrador:");
+            if(usuario === "carmen") {
+                let clave = prompt("Ingrese Contraseña de Seguridad:");
+                if(clave === "vitrina2026") {
+                    document.getElementById('panel-admin').style.display = 'block';
+                    renderizarListaGestionAdmin();
+                } else {
+                    alert("Contraseña incorrecta.");
+                }
+            } else if (usuario !== null) {
+                alert("Usuario no registrado.");
+            }
+        }
+
+        function cerrarPanelAdministrador() {
+            document.getElementById('panel-admin').style.display = 'none';
+        }
+
+        function actualizarEstadoArchivo(input) {
+            if(input.files && input.files[0]) {
+                document.getElementById('file-status-text').innerHTML = `<i class="fas fa-check-circle" style="color:#25d366;"></i> Foto Cargada Exitosamente`;
+                
+                // Convertir la imagen cargada de la galería del móvil a Base64 para guardarla en la base de datos local
+                const lector = new FileReader();
+                lector.onload = function(e) {
+                    stringBase64Temporal = e.target.result;
+                }
+                lector.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function inyectarNuevoProductoAlSistema() {
+            const nombre = document.getElementById('adm-nombre').value.trim();
+            const precio = parseInt(document.getElementById('adm-precio').value);
+            const categoria = document.getElementById('adm-categoria').value;
+
+            if(!nombre || isNaN(precio) || !stringBase64Temporal) {
+                alert("Por favor completa todos los campos del producto y sube una fotografía válida.");
+                return;
+            }
+
+            const nuevoArticulo = {
+                id: Date.now(), // ID único basado en milisegundos
+                nombre: nombre,
+                precio: precio,
+                categoria: categoria,
+                img: stringBase64Temporal
+            };
+
+            DB_PRODUCTOS.push(nuevoArticulo);
+            localStorage.setItem('vitrina_db_comercial', JSON.stringify(DB_PRODUCTOS));
+            
+            // Resetear el formulario de administración
+            document.getElementById('adm-nombre').value = '';
+            document.getElementById('adm-precio').value = '';
+            document.getElementById('adm-imagen').value = '';
+            document.getElementById('file-status-text').innerHTML = `<i class="fas fa-camera"></i> Seleccionar Foto del Celular`;
+            stringBase64Temporal = "";
+
+            renderizarCatalogoTienda();
+            renderizarListaGestionAdmin();
+            alert("¡Pieza añadida con éxito al portafolio activo!");
+        }
+
+        function eliminarProductoDelSistema(id) {
+            if(confirm("¿Seguro que deseas retirar esta pieza de LA VITRINA?")) {
+                DB_PRODUCTOS = DB_PRODUCTOS.filter(p => p.id !== id);
+                localStorage.setItem('vitrina_db_comercial', JSON.stringify(DB_PRODUCTOS));
+                renderizarCatalogoTienda();
+                renderizarListaGestionAdmin();
+            }
+        }
+
+        function renderizarListaGestionAdmin() {
+            const contenedor = document.getElementById('lista-gestion-productos');
+            if(DB_PRODUCTOS.length === 0) {
+                contenedor.innerHTML = `<p style="color: var(--texto-mutado);">No hay productos en inventario.</p>`;
+                return;
+            }
+
+            contenedor.innerHTML = DB_PRODUCTOS.map(p => `
+                <div class="admin-item-row">
+                    <div>
+                        <span style="font-weight:600;">${p.nombre}</span> 
+                        <span style="color:var(--oro-neon); margin-left:10px;">$${p.precio.toLocaleString('es-CO')}</span>
+                        <br><small style="color:var(--texto-mutado); text-transform:uppercase;">${p.categoria}</small>
+                    </div>
+                    <button class="btn-eliminar" onclick="eliminarProductoDelSistema(${p.id})"><i class="fas fa-trash-can"></i> Quitar</button>
+                </div>
+            `).join('');
+        }
+
+        // INICIALIZACIÓN DE LA APLICACIÓN DE MANERA AUTOMÁTICA
+        renderizarCatalogoTienda();
+        actualizarGraficosCarrito();
+    </script>
+</body>
+</html><script type="module">
+    // 1. Importamos las librerías oficiales de Firebase desde la Web
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+    import { getFirestore, collection, onSnapshot, addDoc, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+
+    // 2. Credenciales extraídas de tu proyecto LA VITRINA
+    const firebaseConfig = {
+        apiKey: "AIzaSyCIBzQcp5sx8mheDM5IrHeDpqft91K7Hmo",
+        authDomain: "la-vitrina-615ad.firebaseapp.com",
+        projectId: "la-vitrina-615ad",
+        storageBucket: "la-vitrina-615ad.firebasestorage.app",
+        messagingSenderId: "24502632904", // Corregido según tu imagen
+        appId: "1:245026329064:web:32752e109ca634e44a945d"
+    };
+
+    // 3. Inicializamos Firebase y la Base de Datos Firestore
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // ==========================================
+    // MÁGIA EN TIEMPO REAL: ESCUCHAR CAMBIOS
+    // ==========================================
+    // "onSnapshot" se queda escuchando la nube. Si añades o borras algo,
+    // se actualiza en TODOS los dispositivos al instante sin refrescar.
+    onSnapshot(collection(db, "productos"), (snapshot) => {
+        const productos = [];
+        snapshot.forEach((doc) => {
+            productos.push({ id: doc.id, ...doc.data() });
+        });
+        
+        // Aquí llamamos a la función que dibuja tus tarjetas de productos en pantalla
+        // Asegúrate de que el nombre coincida con tu función actual (ej: mostrarProductos)
+        if (typeof renderizarProductos === "function") {
+            renderizarProductos(productos);
+        } else if (typeof mostrarProductos === "function") {
+            mostrarProductos(productos);
+        }
+    });
+
+    // ==========================================
+    // FUNCIÓN PARA AGREGAR UN PRODUCTO A LA NUBE
+    // ==========================================
+    async function guardarProductoEnNube(nombre, precio, imagenUrl, descripcion) {
+        try {
+            await addDoc(collection(db, "productos"), {
+                nombre: nombre,
+                precio: precio,
+                imagenUrl: imagenUrl,
+                descripcion: descripcion,
+                fechaCreacion: new Date()
+            });
+            console.log("¡Producto guardado en la nube exitosamente!");
+        } catch (error) {
+            console.error("Error al guardar en Firebase: ", error);
+        }
+    }
+
+    // ==========================================
+    // FUNCIÓN PARA ELIMINAR UN PRODUCTO DE LA NUBE
+    // ==========================================
+    async function eliminarProductoDeNube(idProducto) {
+        try {
+            await deleteDoc(doc(db, "productos", idProducto));
+            console.log("Producto eliminado de la nube.");
+        } catch (error) {
+            console.error("Error al eliminar de Firebase: ", error);
+        }
+    }
+
+    // Hacer las funciones accesibles globalmente para tus botones del HTML
+    window.guardarProductoEnNube = guardarProductoEnNube;
+    window.eliminarProductoDeNube = eliminarProductoDeNube;
+</script>
